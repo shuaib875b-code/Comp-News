@@ -18,7 +18,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pypdf
+      - name: Probe sources
+        continue-on-error: true
+        run: python probe.py
       - name: Collect
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python fetch_news.py
