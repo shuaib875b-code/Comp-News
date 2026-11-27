@@ -1,7 +1,5 @@
 name: Collect announcements
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 concurrency:
   group: news
@@ -18,9 +16,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pypdf
-      - name: Probe sources
-        continue-on-error: true
-        run: python probe.py; bash probe.sh
       - name: Collect
         continue-on-error: true
         env:
